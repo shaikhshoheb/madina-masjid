@@ -147,6 +147,27 @@ figcaption{margin-top:14px;color:var(--muted);text-align:center}
 .duo .photo{position:absolute;right:0;bottom:0;width:47%;aspect-ratio:1;background:var(--ivory)}
 .duo .arch{margin-left:0;max-width:460px;width:84%}
 
+/* Events page: the whole poster, as tall as the text beside it */
+.weekly .photo{width:100%;max-width:500px;margin-inline:auto}
+.weekly .photo img{display:block;aspect-ratio:2/3}
+@media (min-width:1001px){
+  .split.weekly{grid-template-columns:minmax(0,1fr) 500px;gap:clamp(36px,5vw,76px);align-items:stretch}
+  .weekly .photo{align-self:start}
+  .weekly .words{display:flex;flex-direction:column;justify-content:space-between}
+  .weekly h2{font-size:clamp(2.2rem,3.7vw,3.5rem)}
+}
+
+@media (min-width:1001px) and (max-width:1199px){
+  .split.weekly{gap:36px}
+  .weekly h2{font-size:2.1rem;white-space:nowrap}
+  .weekly .words{font-size:1rem;line-height:1.55}
+  .weekly .lead{font-size:1.0625rem;line-height:1.55}
+  .weekly .facts{margin-top:14px;row-gap:8px}
+  .weekly .words>p{margin-top:10px!important}
+  .weekly .actions{margin-top:16px;gap:10px;flex-wrap:nowrap}
+  .weekly .btn{padding-inline:18px;white-space:nowrap}
+}
+
 /* Home page: tall weekly gathering poster */
 .gathering{grid-template-columns:1.35fr 1fr;gap:clamp(40px,5vw,76px)}
 .gathering .photo{width:100%;max-width:450px;margin-inline:auto}
