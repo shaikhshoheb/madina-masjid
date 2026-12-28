@@ -349,4 +349,13 @@ form .btn{justify-self:start}
   .facts{grid-template-columns:1fr;gap:2px}
   .facts dd{margin-bottom:12px}
 }
+/* Page loader: covers the screen between pages, then fades out */
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:22px;background:radial-gradient(circle,#0d4a31,#041a13 70%);color:var(--gold-light);font:400 1.5rem/1.2 var(--display);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.loading .loader{opacity:1;visibility:visible;transition:none}
+.leaving .loader{opacity:1;visibility:visible;transition:opacity .18s ease}
+.loader-mark{position:relative;width:112px;height:112px;display:grid;place-items:center}
+.loader-mark svg{position:absolute;inset:0;color:var(--gold);animation:turn 5s linear infinite}
+.loader-mark img{width:44px;height:44px}
+@keyframes turn{to{transform:rotate(1turn)}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

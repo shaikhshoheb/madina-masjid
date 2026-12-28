@@ -176,3 +176,42 @@ if (location.protocol === 'file:') {
     if (u.protocol === 'file:' && u.pathname.endsWith('/')) { u.pathname += 'index.html'; a.href = u.href; }
   });
 }
+
+// Page loader: shown on every page change so the screen is never blank
+const root = document.documentElement;
+const cover = document.querySelector('.page-head>img, .slide.on>img, .slide>img');
+const pause = ms => new Promise(done => setTimeout(done, ms));
+Promise.all([
+  pause(400),
+  Promise.race([cover && cover.decode ? cover.decode().catch(() => {}) : null, pause(3000)])
+]).then(() => root.classList.remove('loading'));
+
+const pageLink = e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a || a.target === '_blank' || a.hasAttribute('download')) return null;
+  const u = new URL(a.href);
+  if (u.protocol !== location.protocol || u.host !== location.host) return null;
+  if (u.pathname === location.pathname && u.hash) return null; // jump within this page
+  return u;
+};
+document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !pageLink(e)) return;
+  root.classList.add('leaving');
+  setTimeout(() => root.classList.remove('leaving'), 8000); // in case the page never opens
+});
+// Coming back with the Back button
+addEventListener('pageshow', e => { if (e.persisted) root.classList.remove('leaving', 'loading'); });
+
+// Fetch a page as soon as someone points at its link, so it opens faster
+const fetched = new Set();
+const early = e => {
+  const u = pageLink(e);
+  if (!u || !u.protocol.startsWith('http') || fetched.has(u.pathname)) return;
+  fetched.add(u.pathname);
+  const l = document.createElement('link');
+  l.rel = 'prefetch';
+  l.href = u.pathname;
+  document.head.append(l);
+};
+document.addEventListener('pointerover', early);
+document.addEventListener('touchstart', early, { passive: true });
